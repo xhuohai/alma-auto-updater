@@ -6,6 +6,8 @@
 
 这个仓库用于维护 `alma-desktop-bin` AUR 包的自动化更新流程，减少手动改版本、算 checksum、更新 `.SRCINFO` 和推送 AUR 的重复工作。
 
+支持 `x86_64` 和 `aarch64`，分别使用上游的 `amd64.deb` 和 `arm64.deb`。
+
 ## 仓库内容
 
 - `PKGBUILD`：AUR 包构建脚本（版本、依赖、下载源等）。
@@ -25,8 +27,8 @@ GitHub Actions 工作流会在以下时机运行：
 
 1. 用 `nvchecker`/`nvcmp` 检查新版本。
 2. 更新 `PKGBUILD` 中的 `pkgver`，并重置 `pkgrel=1`。
-3. 运行 `updpkgsums` 更新校验和。
-4. 运行 `makepkg` 验证可构建，并生成新的 `.SRCINFO`。
+3. 运行 `updpkgsums` 下载两种架构的源包并更新校验和。
+4. 分别校验两种架构的源包，在 runner 原生架构上运行 `makepkg` 验证构建，并生成包含两种架构的 `.SRCINFO`。不需要 ARM runner，但不验证 ARM 应用的运行。
 5. 推送 `PKGBUILD` 和 `.SRCINFO` 到 AUR 仓库 `alma-desktop-bin`。
 6. 回写并提交本仓库状态（包含 `nvchecker_oldver.json`）。
 

@@ -3,7 +3,7 @@ pkgname="alma-desktop-bin"
 pkgver="0.4.2085"
 pkgrel=1
 pkgdesc="A beautiful desktop application that unifies your AI experience. Seamlessly switch between OpenAI, Anthropic, Google Gemini, and custom providers."
-arch=("x86_64")
+arch=("x86_64" "aarch64")
 url="https://alma.now"
 _github_url="https://github.com/yetone/alma-releases"
 makedepends=("libarchive")
@@ -11,11 +11,18 @@ depends=(libxcomposite nss libxdamage nodejs libxfixes libxext gcc-libs pango ex
 provides=("alma=${pkgver}")
 conflicts=(alma-appimage)
 license=("LicenseRef-custom")
-source=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-amd64.deb")
-sha256sums=('2cbdd1f081931240023d38e6cdd66e8fe2cb6b90127fe444723cd933fe81a37c')
+source_x86_64=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-amd64.deb")
+source_aarch64=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-arm64.deb")
+sha256sums_x86_64=('2cbdd1f081931240023d38e6cdd66e8fe2cb6b90127fe444723cd933fe81a37c')
+sha256sums_aarch64=('eac89ddcb7bf15f6cda2b9c3e00ecb0c2917b1b071c3e8c90110341e996b2b23')
 
 prepare() {
-        local deb="alma-${pkgver}-linux-amd64.deb" member
+        local deb_arch deb member
+        case "${CARCH}" in
+                x86_64) deb_arch='amd64' ;;
+                aarch64) deb_arch='arm64' ;;
+        esac
+        deb="alma-${pkgver}-linux-${deb_arch}.deb"
         member=$(bsdtar -tf "$deb" | grep -E '^data\.tar\.[^/]+/?$' | head -1)
         member=${member%/}
         bsdtar -xOf "$deb" "$member" | bsdtar -xf -
