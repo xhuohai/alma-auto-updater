@@ -1,5 +1,11 @@
 # alma-auto-updater
 
+> **维护已迁移至 [aur-auto-updater](https://github.com/xhuohai/aur-auto-updater)。**
+>
+> `alma-desktop-bin` 的包定义和自动发布现由[新仓库](https://github.com/xhuohai/aur-auto-updater/tree/main/packages/alma-desktop-bin)维护。本仓库的自动工作流已停用，仅保留历史记录，不再接收更新。AUR 包名和安装方式不变。打包问题请提交到[新仓库的 Issues](https://github.com/xhuohai/aur-auto-updater/issues)。
+>
+> 以下内容为迁移前的历史说明。
+
 自动跟踪 [`yetone/alma-releases`](https://github.com/yetone/alma-releases) 的新版本，并将 `alma-desktop-bin` 的 AUR 包定义同步更新与发布。
 
 ## 项目目标
